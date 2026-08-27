@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кондрацкая Елена Геннадьевна | БЕЛЫЙ КОТ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-body: #f8fafc;
+      --card-bg: #ffffff;
+      --accent-red: #b91c1c;
+      --accent-red-hover: #991b1b;
+      --accent-soft: #fef2f2;
+      --border-subtle: #e2e8f0;
+      --border-red: #fee2e2;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+      --shadow-hover: 0 20px 25px -5px rgba(185, 28, 28, 0.08), 0 8px 10px -6px rgba(185, 28, 28, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 60px;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Карточка руководителя */
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-avatar-box {
+      position: relative;
+      flex-shrink: 0;
+      width: 130px;
+      height: 130px;
+    }
+
+    .hero-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-red);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      overflow: hidden;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      background: #10b981;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-regalia {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .regalia-pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--border-red);
+      color: #7f1d1d;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 30px;
+    }
+
+    /* Верхний блок: Сайт + Телефон */
+    .top-actions-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+      width: 100%;
+    }
+
+    /* Секции */
+    .section-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-header {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    /* Сетки */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    /* Карточки-кнопки */
+    .card-link {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 20px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .card-link:hover {
+      border-color: var(--accent-red);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .card-img-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-img-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-texts {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .card-arrow {
+      color: var(--text-muted);
+      font-size: 18px;
+      font-weight: 700;
+      transition: transform 0.2s ease, color 0.2s ease;
+      padding-left: 8px;
+    }
+
+    .card-link:hover .card-arrow {
+      color: var(--accent-red);
+      transform: translateX(4px);
+    }
+
+    /* Главная карточка сайта */
+    .card-primary {
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+      border: none;
+      color: #ffffff;
+      padding: 20px 24px;
+    }
+
+    .card-primary .card-img-box {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .card-primary .card-title {
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    .card-primary .card-desc {
+      color: #fee2e2;
+    }
+
+    .card-primary .card-arrow {
+      color: #ffffff;
+    }
+
+    .card-primary:hover {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      box-shadow: 0 14px 28px rgba(185, 28, 28, 0.25);
+    }
+
+    .card-phone-top {
+      border: 1.5px solid var(--border-red);
+      background: #ffffff;
+      padding: 20px 24px;
+    }
+
+    .card-phone-top .card-title {
+      color: var(--accent-red);
+    }
+
+    /* Модальные окна */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      position: relative;
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--accent-soft);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--border-red);
+      color: var(--accent-red);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .modal-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-subtle);
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .modal-option-btn:hover {
+      border-color: var(--accent-red);
+      background: var(--accent-soft);
+      transform: translateX(4px);
+    }
+
+    .modal-opt-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-call-action {
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-call-action:hover {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+    }
+
+    .btn-copy-action {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      color: #334155;
+    }
+
+    .btn-copy-action:hover {
+      border-color: var(--accent-red);
+      background: var(--accent-soft);
+      color: var(--accent-red);
+    }
+
+    .btn-copy-action.copied {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #059669;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .footer strong {
+      color: var(--accent-red);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 24px 14px 40px;
+      }
+      .hero-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 26px 18px;
+        gap: 18px;
+      }
+      .hero-avatar-box {
+        width: 105px;
+        height: 105px;
+      }
+      .hero-name {
+        font-size: 20px;
+      }
+      .hero-regalia {
+        justify-content: center;
+      }
+      .top-actions-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .card-link {
+        padding: 14px 16px;
+      }
+      .card-img-box {
+        width: 46px;
+        height: 46px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+    
+    <!-- Карточка Директора -->
+    <div class="hero-card">
+      <div class="hero-avatar-box">
+        <div class="hero-avatar">
+          <img src="elena.jpg" alt="Елена Кондрацкая" onerror="this.style.display='none'; this.parentElement.innerText='🐱';">
+        </div>
+        <div class="status-dot" title="На связи"></div>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-name">Кондрацкая Елена Геннадьевна</h1>
+        <div class="hero-subtitle">Директор клининговой компании и прачечной «БЕЛЫЙ КОТ»</div>
+        
+        <div class="hero-regalia">
+          <div class="regalia-pill">✦ Член Ассоциации русских уборочных компаний (АРУК)</div>
+          <div class="regalia-pill">✦ Эксперт клинингового аудита</div>
+          <div class="regalia-pill">✦ Наставник клининговой структуры предприятий</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Верхний блок: Официальный сайт + Телефон компании -->
+    <div class="top-actions-grid">
+      
+      <!-- Официальный сайт (site_icon.png) -->
+      <a href="https://cat-clean.ru" target="_blank" class="card-link card-primary">
+        <div class="card-left">
+          <div class="card-img-box">
+            <img src="site_icon.png" alt="Сайт" onerror="this.style.display='none'; this.parentElement.innerText='🌐';">
+          </div>
+          <div class="card-texts">
+            <div class="card-title">Официальный сайт cat-clean.ru</div>
+            <div class="card-desc">B2B-клининг, фасилити и прачечная для бизнеса</div>
+          </div>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+
+      <!-- Кнопка телефона с мини-окном -->
+      <div class="card-link card-phone-top" onclick="openPhoneModal()">
+        <div class="card-left">
+          <div class="card-img-box">
+            <span style="font-size: 22px;">📞</span>
+          </div>
+          <div class="card-texts">
+            <div class="card-title">+7 (423) 202-55-23</div>
+            <div class="card-desc">Официальный телефон офиса</div>
+          </div>
+        </div>
+        <span class="card-arrow">→</span>
+      </div>
+
+    </div>
+
+    <!-- Раздел: Прямая связь -->
+    <div class="section-wrap">
+      <div class="section-header">Прямая связь и контакты</div>
+      <div class="grid-2">
+        
+        <!-- WhatsApp (wa_icon.png) -->
+        <a href="https://wa.me/79147925112" target="_blank" class="card-link">
+          <div class="card-left">
+            <div class="card-img-box">
+              <img src="wa_icon.png" alt="WhatsApp" onerror="this.style.display='none'; this.parentElement.innerText='💬';">
+            </div>
+            <div class="card-texts">
+              <div class="card-title">Чат WhatsApp</div>
+              <div class="card-desc">+7 (914) 792-51-12</div>
+            </div>
+          </div>
+          <span class="card-arrow">→</span>
+        </a>
+
+        <!-- Почта (mail_icon.png) -->
+        <div class="card-link" onclick="openMailModal()">
+          <div class="card-left">
+            <div class="card-img-box">
+              <img src="mail_icon.png" alt="Почта" onerror="this.style.display='none'; this.parentElement.innerText='✉️';">
+            </div>
+            <div class="card-texts">
+              <div class="card-title">Электронная почта</div>
+              <div class="card-desc">kotvl@bk.ru (выбрать сервис)</div>
+            </div>
+          </div>
+          <span class="card-arrow">→</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Раздел: Авторские каналы & Блоги -->
+    <div class="section-wrap">
+      <div class="section-header">Каналы и сообщества</div>
+      <div class="grid-3">
+        
+        <!-- MAX (max_icon.png) -->
+        <a href="https://max.ru/join/Q7IK2ALkypSJhuU6fBMu71MDVMfYln0hfjWYx9-1woE" target="_blank" class="card-link">
+          <div class="card-left">
+            <div class="card-img-box">
+              <img src="max_icon.png" alt="MAX" onerror="this.style.display='none'; this.parentElement.innerText='⚡';">
+            </div>
+            <div class="card-texts">
+              <div class="card-title">MAX Канал</div>
+              <div class="card-desc">«Чистый бизнес с Еленой Кондрацкой»</div>
+            </div>
+          </div>
+          <span class="card-arrow">→</span>
+        </a>
+
+        <!-- Telegram Бизнес (tg_business_icon.png) -->
+        <a href="https://t.me/belcotvl" target="_blank" class="card-link">
+          <div class="card-left">
+            <div class="card-img-box">
+              <img src="tg_business_icon.png" alt="TG Бизнес" onerror="this.style.display='none'; this.parentElement.innerText='📈';">
+            </div>
+            <div class="card-texts">
+              <div class="card-title">Telegram Канал</div>
+              <div class="card-desc">«Чистый бизнес с Еленой Кондрацкой»</div>
+            </div>
+          </div>
+          <span class="card-arrow">→</span>
+        </a>
+
+        <!-- Telegram Белый Кот (tg_house_icon.png) -->
+        <a href="https://t.me/house_kottt" target="_blank" class="card-link">
+          <div class="card-left">
+            <div class="card-img-box">
+              <img src="tg_house_icon.png" alt="TG Белый кот" onerror="this.style.display='none'; this.parentElement.innerText='🐱';">
+            </div>
+            <div class="card-texts">
+              <div class="card-title">Канал «Белый кот»</div>
+              <div class="card-desc">Новости компании и практические кейсы</div>
+            </div>
+          </div>
+          <span class="card-arrow">→</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Раздел: Видеоплатформы -->
+    <div class="section-wrap">
+      <div class="section-header">Медиа и видео</div>
+      <div class="grid-3">
+        
+        <!-- YouTube (Векторный логотип) -->
+        <a href="https://www.youtube.com/@ЕленаКондрацкая26" target="_blank" class="card-link">
+          <div class="card-left">
+            <div class="card-img-box" style="background: transparent; border: none;">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="48" height="48" rx="12" fill="#FF0000"/>
+                <path d="M33.4 17.5C33.1 16.2 32.1 15.2 30.8 14.8C28.5 14.2 24 14.2 24 14.2C24 14.2 19.5 14.2 17.2 14.8C15.9 15.2 14.9 16.2 14.6 17.5C14 19.8 14 24 14 24C14 24 14 28.2 14.6 30.5C14.9 31.8 15.9 32.8 17.2 33.2C19.5 33.8 24 33.8 24 33.8C24 33.8 28.5 33.8 30.8 33.2C32.1 32.8 33.1 31.8 33.4 30.5C34 28.2 34 24 34 24C34 24 34 19.8 33.4 17.5Z" fill="white"/>
+                <polygon points="22,28 27.5,24 22,20" fill="#FF0000"/>
+              </svg>
+            </div>
+            <div class="card-texts">
+              <div class="card-title">YouTube</div>
+              <div class="card-desc">@ЕленаКондрацкая26</div>
+            </div>
+          </div>
+          <span class="card-arrow">→</span>
+        </a>
+
+        <!-- RuTube (rutube_icon.png) -->
+        <a href="https://rutube.ru/channel/40717214/" target="_blank" class="card-link">
+          <div class="card-left">
+            <div class="card-img-box">
+              <img src="rutube_icon.png" alt="RuTube" onerror="this.style.display='none'; this.parentElement.innerText='📺';">
+            </div>
+            <div class="card-texts">
+              <div class="card-title">RuTube</div>
+              <div class="card-desc">Разборы и видеообзоры</div>
+            </div>
+          </div>
+          <span class="card-arrow">→</span>
+        </a>
+
+        <!-- VK Видео (vk_icon.png) -->
+        <a href="https://vkvideo.ru/@club239817464" target="_blank" class="card-link">
+          <div class="card-left">
+            <div class="card-img-box">
+              <img src="vk_icon.png" alt="VK Видео" onerror="this.style.display='none'; this.parentElement.innerText='🎬';">
+            </div>
+            <div class="card-texts">
+              <div class="card-title">VK Видео</div>
+              <div class="card-desc">База видеоматериалов</div>
+            </div>
+          </div>
+          <span class="card-arrow">→</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Футер с точным юридическим адресом -->
+    <div class="footer">
+      <strong>ООО «БЕЛЫЙ КОТ»</strong> • 690109, г. Владивосток, ул. Ватутина, 4 В<br>
+      Комплексный B2B-клининг, фасилити-менеджмент и аудит
+    </div>
+
+  </div>
+
+  <!-- Модалка телефона -->
+  <div class="modal-overlay" id="phoneModal" onclick="closePhoneModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closePhoneModal()">&times;</button>
+      <div class="modal-title">Связаться по телефону</div>
+      <div class="modal-desc">Официальный номер клининговой компании «Белый Кот»:</div>
+
+      <div class="modal-options">
+        <a href="tel:+74232025523" class="modal-option-btn btn-call-action" onclick="closePhoneModal()">
+          <div class="modal-opt-icon" style="background: rgba(255, 255, 255, 0.2);">📞</div>
+          <span>Позвонить: +7 (423) 202-55-23</span>
+        </a>
+
+        <div class="modal-option-btn btn-copy-action" id="copyPhoneBtn" onclick="copyPhoneNumber()">
+          <div class="modal-opt-icon">📋</div>
+          <span id="copyPhoneText">Скопировать номер</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка почты -->
+  <div class="modal-overlay" id="mailModal" onclick="closeMailModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeMailModal()">&times;</button>
+      <div class="modal-title">Написать на почту</div>
+      <div class="modal-desc">Выберите удобный для вас почтовый сервис:</div>
+
+      <div class="modal-options">
+        <a href="https://e.mail.ru/compose?to=kotvl@bk.ru&subject=Вопрос%20по%20клинингу" target="_blank" class="modal-option-btn" onclick="closeMailModal()">
+          <div class="modal-opt-icon" style="background: #eef4ff; color: #005ff9;">📧</div>
+          <span>Mail.ru</span>
+        </a>
+
+        <a href="https://mail.yandex.ru/compose?to=kotvl@bk.ru&subj=Вопрос%20по%20клинингу" target="_blank" class="modal-option-btn" onclick="closeMailModal()">
+          <div class="modal-opt-icon" style="background: #fff0f0; color: #fc3f1d;">🔴</div>
+          <span>Яндекс Почта</span>
+        </a>
+
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kotvl@bk.ru&su=Вопрос%20по%20клинингу" target="_blank" class="modal-option-btn" onclick="closeMailModal()">
+          <div class="modal-opt-icon" style="background: #fef2f2; color: #ea4335;">✉️</div>
+          <span>Gmail</span>
+        </a>
+
+        <a href="mailto:kotvl@bk.ru?subject=Вопрос%20по%20клинингу" class="modal-option-btn" onclick="closeMailModal()">
+          <div class="modal-opt-icon" style="background: #f1f5f9; color: #334155;">💻</div>
+          <span>Почтовое приложение (Outlook / Apple Mail)</span>
+        </a>
+
+        <div class="modal-option-btn btn-copy-action" id="copyMailBtn" onclick="copyEmailAddress()">
+          <div class="modal-opt-icon">📋</div>
+          <span id="copyBtnText">Скопировать kotvl@bk.ru</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openPhoneModal() {
+      document.getElementById('phoneModal').classList.add('active');
+    }
+
+    function closePhoneModal(e) {
+      document.getElementById('phoneModal').classList.remove('active');
+    }
+
+    function copyPhoneNumber() {
+      const phone = '+74232025523';
+      const btn = document.getElementById('copyPhoneBtn');
+      const btnText = document.getElementById('copyPhoneText');
+
+      navigator.clipboard.writeText(phone).then(() => {
+        btn.classList.add('copied');
+        btnText.innerText = 'Номер скопирован!';
+        setTimeout(() => {
+          closePhoneModal();
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btnText.innerText = 'Скопировать номер';
+          }, 300);
+        }, 900);
+      }).catch(err => {
+        alert('Номер: +7 (423) 202-55-23');
+      });
+    }
+
+    function openMailModal() {
+      document.getElementById('mailModal').classList.add('active');
+    }
+
+    function closeMailModal(e) {
+      document.getElementById('mailModal').classList.remove('active');
+    }
+
+    function copyEmailAddress() {
+      const email = 'kotvl@bk.ru';
+      const btn = document.getElementById('copyMailBtn');
+      const btnText = document.getElementById('copyBtnText');
+
+      navigator.clipboard.writeText(email).then(() => {
+        btn.classList.add('copied');
+        btnText.innerText = 'Адрес скопирован в буфер!';
+        setTimeout(() => {
+          closeMailModal();
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btnText.innerText = 'Скопировать ' + email;
+          }, 300);
+        }, 900);
+      }).catch(err => {
+        alert('Почта: ' + email);
+      });
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closePhoneModal();
+        closeMailModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
